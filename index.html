@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Navidad para papá</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--noche:#0f3038;--nieve:#e6eeec;--tinta:#12292c;--rojo:#b3261e;--luz:#ffd98a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nieve);color:var(--tinta);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(34px,6vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0;text-wrap:balance}
+#casa{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--noche)}
+#casa svg,#casa canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{pointer-events:none}
+#casa header{position:absolute;inset:clamp(28px,6vh,60px) 20px auto;text-align:center;color:#fff;pointer-events:none}
+#casa header p{margin:10px 0 0;font-size:17px;color:#d8e8e6}
+#msg{position:absolute;inset:auto 24px 0;height:17%;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;margin:0 auto;max-width:460px;padding-bottom:10px}
+#msg p{margin:0;font:400 clamp(18px,2.6vh,22px)/1.3 "Young Serif",Georgia,serif;text-wrap:balance}
+#msg p.va{animation:sube .7s both}
+button{font:600 17px Figtree,system-ui,sans-serif;min-height:46px;padding:0 24px;border:0;border-radius:23px;background:var(--rojo);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+.t{outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t .on{pointer-events:none;opacity:0;transition:opacity 1.1s}.t.si .on{opacity:1}
+.t .aro{fill:none;stroke:var(--luz);stroke-width:2;animation:late 2.4s ease-in-out infinite}.t.si .aro{display:none}
+.t:focus-visible .aro,.t.si:focus-visible .aro{display:inline!important;stroke:#fff;stroke-width:4;animation:none}#pino .aro{display:none}#pino.ya .aro{display:inline}#pino.si .aro{display:none}
+#humo{opacity:0;transition:opacity 2s}.fin #humo{opacity:1}
+#pino.si .b:nth-child(odd){animation:tit 1.8s ease-in-out infinite}
+#mus{position:fixed;z-index:5;left:50%;bottom:20px;width:min(340px,calc(100vw - 32px));padding:12px;border-radius:14px;background:#0f3038;transform:translate(-50%,130vh)}
+#mus.ve{transform:translate(-50%,0)}#mus div,#mus iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
+#mus button{width:100%;margin-top:10px;background:#1f5159}
+#cual{margin-top:36px;background:none;color:#ffe3df;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#son{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:0;padding:11px;border-radius:50%;background:none;color:#d8e8e6;opacity:.75}
+#son svg{position:static;display:block;width:22px;height:22px}#son[aria-pressed=true] .onda{display:none}#son[aria-pressed=false] .no{display:none}
+[hidden]{display:none!important}
+#carta{padding:clamp(48px,8vw,96px) 22px;max-width:660px;margin:auto}
+#carta h2{margin-bottom:24px}
+#carta p{margin:0 0 18px;font-size:19px}
+#carta .f{font:600 44px/1 Caveat,cursive;margin:28px 0 0;color:var(--rojo)}
+#regalo{background:var(--rojo);color:#fff;text-align:center;padding:clamp(48px,7vw,84px) 22px clamp(60px,8vw,96px)}
+#caja{background:none;padding:0;border-radius:12px;height:auto;width:min(280px,72vw);margin:64px auto 0;display:block}
+#caja svg{display:block;width:100%;overflow:visible}
+#tapa{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:220px 100px}
+.ab #tapa{transform:translate(18px,-46px) rotate(16deg)}
+#brillo{opacity:0;transition:opacity 1s .2s}.ab #brillo{opacity:1}
+#sor{max-width:480px;margin:28px auto 0;min-height:112px}
+#sor p{margin:0 0 8px;font-size:18px}#sor .g{font:400 26px/1.25 "Young Serif",Georgia,serif}
+.ab+#sor{animation:sube .8s both}
+@keyframes late{50%{opacity:.2}}@keyframes tit{50%{opacity:.35}}@keyframes sube{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<section id="casa">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Una casa en la nieve al anochecer">
+<defs>
+<linearGradient id="cielo" x2="0" y2="1"><stop offset="0" stop-color="#0b252d"/><stop offset=".55" stop-color="#1f5159"/><stop offset="1" stop-color="#d99a7c"/></linearGradient>
+<linearGradient id="suelo" x2="0" y2="1"><stop offset="0" stop-color="#b9d0d1"/><stop offset="1" stop-color="#e6eeec"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="vid" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ffb95c"/></linearGradient>
+<clipPath id="muro"><path d="M440 450h250v195H440z"/></clipPath>
+</defs>
+<path fill="url(#cielo)" d="M0 0h1200v680H0z"/>
+<g id="estr" fill="#fff"></g>
+<path fill="#3d6e74" d="M0 560C90 500 150 470 230 430c40 40 70 50 110 80 60-40 100-90 170-130 70 50 110 90 190 130 60-30 120-80 190-110 60 40 90 70 140 90 60-20 110-50 170-60v250H0z"/>
+<path fill="#e6eeec" opacity=".75" d="M230 430c40 40 70 50 110 80-30-6-50-22-72-24-14 10-28-8-46-2-18 0-36 14-60 22 30-30 50-60 68-76zM890 400c-70 30-130 80-190 110 40-6 60-26 92-28 18 10 32-10 54-6 20 6 40 4 66 14 20 4 44 8 70 14-36-32-62-74-92-104z"/>
+<path fill="#265760" d="M0 600c160-50 330-40 520-20s400-40 680-20v240H0z"/>
+<g id="bosque"></g>
+<path fill="url(#suelo)" d="M0 650c180-36 340-22 560-16s420-30 640 2v164H0z"/>
+<path fill="#f3f7f5" d="M0 720c220-40 420-46 640-30s380-16 560-10v120H0z"/>
+<g id="humo" fill="#e6eeec"><circle cx="658" cy="350" r="9" opacity=".5"/><circle cx="668" cy="328" r="13" opacity=".36"/><circle cx="684" cy="302" r="17" opacity=".24"/><circle cx="704" cy="272" r="22" opacity=".14"/></g>
+<path fill="#7d3a30" d="M640 365h34v80h-34z"/><path fill="#5d2923" d="M662 365h12v80h-12z"/><path fill="#f3f7f5" d="M635 358q22-10 44 0v12h-44z"/>
+<path fill="#8a5a41" d="M440 450h250v192H440zM440 452 565 345 690 452z"/>
+<g clip-path="url(#muro)"><path stroke="#6f4633" stroke-width="2" d="M440 474h250M440 498h250M440 522h250M440 546h250M440 570h250M440 594h250M440 618h250"/><path fill="#5b3829" opacity=".45" d="M440 450h250v18H440zM664 450h26v195h-26z"/></g>
+<path fill="#4a2c22" d="m408 470 157-132 157 132-12 10-145-120-145 120z"/>
+<path fill="#f3f7f5" d="M400 468C440 430 510 372 565 326c55 46 125 104 165 142-4 10-16 10-22 2-8 12-22 4-24-10L565 358 446 460c-4 12-18 20-24 8-8 10-20 8-22 0z"/>
+<path fill="#c9dcdc" d="m565 358 119 102c2 14 16 22 24 10 6 8 18 8 22-2l-14-13c-6 6-14 4-18-4L565 340z"/>
+<path fill="#dfe9e8" d="M424 640q140-14 284 0l12 12H412z"/>
+<path fill="#7e1b15" d="M536 548h58v94h-58z"/><path fill="#b3261e" d="M540 552h50v90h-50z"/><path fill="none" stroke="#8c1d17" stroke-width="3" d="M548 562h34v28h-34zM548 600h34v32h-34z"/><circle cx="583" cy="597" r="3" fill="#ffd98a"/>
+<circle cx="565" cy="578" r="12" fill="none" stroke="#2c6b45" stroke-width="7"/><path fill="#fff" d="m565 590-8 9 1-10zM565 590l8 9-1-10z"/>
+<g class="t" data-i="0" tabindex="0" role="button" aria-label="Encender la ventana de arriba"><circle class="on" cx="565" cy="418" r="80" fill="url(#halo)"/><circle cx="565" cy="418" r="25" fill="#4a2c22"/><circle cx="565" cy="418" r="20" fill="#17383f"/><circle class="on" cx="565" cy="418" r="20" fill="url(#vid)"/><path stroke="#4a2c22" stroke-width="4" d="M565 398v40M545 418h40"/><circle class="aro" cx="565" cy="418" r="31"/></g>
+<g class="t" data-i="1" tabindex="0" role="button" aria-label="Encender la ventana izquierda"><ellipse class="on" cx="488" cy="548" rx="95" ry="85" fill="url(#halo)"/><path fill="#4a2c22" d="M458 515h60v66h-60z"/><path fill="#17383f" d="M463 520h50v56h-50z"/><path class="on" fill="url(#vid)" d="M463 520h50v56h-50z"/><path stroke="#4a2c22" stroke-width="4" d="M488 520v56M463 546h50"/><path fill="#f3f7f5" d="M453 578q35-9 70 0v7h-70z"/><path class="on" fill="#ffd98a" opacity=".3" d="M462 655h52l-14 34h-70z" style="fill-opacity:.4"/><rect class="aro" x="450" y="507" width="76" height="84" rx="6"/></g>
+<g class="t" data-i="2" tabindex="0" role="button" aria-label="Encender la ventana derecha"><ellipse class="on" cx="642" cy="548" rx="95" ry="85" fill="url(#halo)"/><path fill="#4a2c22" d="M612 515h60v66h-60z"/><path fill="#17383f" d="M617 520h50v56h-50z"/><path class="on" fill="url(#vid)" d="M617 520h50v56h-50z"/><path stroke="#4a2c22" stroke-width="4" d="M642 520v56M617 546h50"/><path fill="#f3f7f5" d="M607 578q35-9 70 0v7h-70z"/><path class="on" fill="#ffd98a" d="M616 655h52l32 34h-70z" style="fill-opacity:.4"/><rect class="aro" x="604" y="507" width="76" height="84" rx="6"/></g>
+<g class="t" data-i="3" tabindex="0" role="button" aria-label="Encender el farol de la puerta"><circle class="on" cx="565" cy="516" r="70" fill="url(#halo)"/><path fill="#fff" fill-opacity="0" d="M540 482h50v160h-50z"/><path stroke="#2b1a14" stroke-width="3" d="M565 490v10"/><path fill="#2b1a14" d="m552 508 13-10 13 10v24h-26z"/><path fill="#17383f" d="M556 510h18v18h-18z"/><path class="on" fill="url(#vid)" d="M556 510h18v18h-18z"/><circle class="aro" cx="565" cy="516" r="23"/></g>
+<g class="t" data-i="4" id="pino" tabindex="-1" role="button" aria-label="Encender el pino"><circle class="on" cx="742" cy="560" r="130" fill="url(#halo)"/><path fill="#b0c8c9" d="M700 668q44-14 100 2-50 14-100-2z"/><path fill="#4a2c22" d="M735 640h14v28h-14z"/>
+<path fill="#1f5a3f" d="M742 462c10 26 24 42 40 56l-16 2c10 22 22 36 38 50l-18 2c10 24 20 42 34 54q-78 26-156 0c14-12 24-30 34-54l-18-2c16-14 28-28 38-50l-16-2c16-14 30-30 40-56z" transform="translate(148.400) scale(.8 1)"/>
+<path fill="#154230" d="M742 462c10 26 24 42 40 56l-16 2c10 22 22 36 38 50l-18 2c10 24 20 42 34 54q-30 12-60 14c10-60 0-120-18-178z" transform="translate(148.400) scale(.8 1)"/>
+<path fill="#f3f7f5" d="M742 462c8 20 16 32 26 44-18-6-32-4-50 2 10-14 18-28 24-46zM704 570c20-12 34-4 46-10-18 14-32 16-46 10zM690 622c26-14 50-4 66-12-20 18-46 20-66 12z"/>
+<g class="on" id="luces"></g><path fill="#8fb0b0" d="m742 444 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path class="on" fill="#ffd98a" d="m742 444 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path class="aro" d="M742 432c20 60 40 110 66 206H676c26-96 46-146 66-206z"/></g>
+</svg>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<header><h1>Feliz Navidad, papá</h1><p id="guia">Toca las luces para encender la casa</p></header>
+<button id="son" aria-label="Silenciar la música" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+<div id="msg" aria-live="polite"><p id="txt">Hay una casa a oscuras y te está esperando.</p><button id="ver" hidden>Leer mi carta</button></div>
+</section>
+<main id="resto" hidden>
+<section id="carta"><h2>Papá:</h2>
+<p>No siempre te digo estas cosas, así que hoy las dejo por escrito.</p>
+<p>Gracias por todo lo que haces por mí: lo que se nota y también lo que nunca cuentas. Muchas cosas las entendí tarde, y otras recién las estoy entendiendo.</p>
+<p>Tengo más de ti de lo que a veces reconozco, y me gusta que sea así.</p>
+<p>Esta Navidad quería darte algo más que un regalo. Quería que supieras que te quiero mucho y que es una suerte tenerte de papá.</p>
+<p class="f">Claudio</p></section>
+<section id="regalo"><h2>Falta una cosa</h2>
+<button id="caja" aria-label="Abrir el regalo"><svg viewBox="0 0 280 250"><ellipse cx="140" cy="232" rx="118" ry="12" fill="#8c1d17"/><path fill="#1f5a3f" d="M40 110h200v118H40z"/><path fill="#154230" d="M196 110h44v118h-44z"/><path fill="#f3f7f5" d="M122 110h36v118h-36z"/><path id="brillo" fill="#ffd98a" d="M52 110 20 10h240l-32 100z" opacity=".5" style="fill-opacity:.55"/><g id="tapa"><path fill="#2c7352" d="M28 80h224v34H28z"/><path fill="#1f5a3f" d="M200 80h52v34h-52z"/><path fill="#fff" d="M120 80h40v34h-40z"/><path fill="#fff" d="M140 80C110 30 60 34 70 62c6 16 42 18 70 18zM140 80c30-50 80-46 70-18-6 16-42 18-70 18z"/><path fill="#c9dcdc" d="M134 76c-18-24-46-26-46-14 0 10 24 14 46 14zM146 76c18-24 46-26 46-14 0 10-24 14-46 14z"/><circle cx="140" cy="78" r="10" fill="#dfe9e8"/></g></svg></button>
+<div id="sor" aria-live="polite"><p>Toca la caja para abrirla</p></div>
+<button id="cual" hidden>Ver la canción: Mi viejo, de Piero</button></section>
+</main>
+<div id="mus" inert><div id="yt"></div><button id="cierra">Cerrar</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FRASES=['Gracias por estar, incluso cuando no te lo agradecí.','Gracias por lo que me enseñaste sin darte cuenta.','Gracias por tu paciencia. Sé que a veces la puse a prueba.','Contigo siempre me siento en casa.','Esta casa se enciende contigo, papá.'];
+const REGALO='<p class="g">Tu regalo no cabe en una pantalla.</p><p>Feliz Navidad, papá. Te quiero mucho.</p>';
+let s=7;const az=()=>(s=s*16807%2147483647)/2147483647;
+$('estr').innerHTML=Array.from({length:110},()=>`<circle cx="${az()*1200|0}" cy="${az()*330|0}" r="${(.5+az()*1.1).toFixed(1)}" opacity="${(.3+az()*.7).toFixed(1)}"/>`).join('');
+const pino=(x,y,h,c)=>`<path fill="${c}" d="M${x} ${y-h}l${h*.16} ${h*.36}h${-h*.05}l${h*.12} ${h*.3}h${-h*.05}l${h*.12} ${h*.34}h${-h*.6}l${h*.12} ${-h*.34}h${-h*.05}l${h*.12} ${-h*.3}h${-h*.05}z"/>`;
+$('bosque').innerHTML=Array.from({length:46},(_,i)=>pino(i*27+az()*14,652-az()*12,70+az()*85,i%3?'#1b464c':'#163b41')).join('')+[[60,690,210],[190,680,160],[330,672,130],[905,672,150],[1030,682,200],[1150,690,170]].map(a=>pino(...a,'#12343a')).join('');
+const C=['#ffd98a','#ff7a5c','#fff','#8fd6ff'];
+$('luces').innerHTML=[[740,494],[728,512],[754,516],[736,534],[718,552],[762,548],[744,562],[770,572],[712,588],[736,588],[760,600],[780,612],[704,616],[728,618],[750,626]].map((p,i)=>`<circle class="b" cx="${p[0]}" cy="${p[1]}" r="4.2" fill="${C[i%4]}"/>`).join('');
+const di=t=>{const p=$('txt');p.classList.remove('va');void p.offsetWidth;p.textContent=t;p.classList.add('va')};
+const T=[...document.querySelectorAll('.t')];
+// «Noche de paz» (Gruber, 1818) tocada aquí mismo como cajita musical
+let ac,sal,callada=false,prox=0,paso=0;
+const COR=.44;// segundos por corchea
+const MEL='G4 1.5,A4 .5,G4 1,E4 3|G4 1.5,A4 .5,G4 1,E4 3|D5 2,D5 1,B4 3|C5 2,C5 1,G4 3|A4 2,A4 1,C5 1.5,B4 .5,A4 1|G4 1.5,A4 .5,G4 1,E4 3|A4 2,A4 1,C5 1.5,B4 .5,A4 1|G4 1.5,A4 .5,G4 1,E4 3|D5 2,D5 1,F5 1.5,D5 .5,B4 1|C5 3,E5 3|C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1|C4 6'.split('|').map(b=>b.split(',').map(n=>n.split(' ')));
+const ACO=[['C3','G3','E4'],['C3','G3','E4'],['G2','D3','B3'],['C3','G3','E4'],['F2','C3','A3'],['C3','G3','E4'],['F2','C3','A3'],['C3','G3','E4'],['G2','D3','F3'],['C3','G3','E4'],['G2','D3','B3'],['C3','G3','E4']];
+const hz=n=>440*2**(({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2})[n[0]]/12+(+n[1]-4));
+const nota=(f,t,vol,dura)=>{for(const[m,v,d]of[[1,1,1],[2,.32,.6],[3.01,.12,.35],[5.4,.05,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dura*d);o.connect(g).connect(sal);o.start(t);o.stop(t+dura*d+.05)}};
+const compas=()=>{const i=paso%12,vuelta=(paso/12|0)%2;let t=prox;
+  for(const[n,d]of MEL[i]){nota(hz(n)*2,t,.15,2.6);if(vuelta)nota(hz(n),t,.07,2.8);t+=d*COR}
+  const a=ACO[i];[0,1,2,1,2,1].forEach((k,j)=>nota(hz(a[k])*(k?1:1),prox+j*COR,j?.045:.09,j?1.8:3));
+  prox+=6*COR+(i===11?.8:0);paso++};
+const musica=()=>{if(ac){if(ac.state==='suspended'&&!callada)ac.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();ac.resume();
+  sal=ac.createGain();sal.gain.value=.75;const eco=ac.createConvolver(),n=ac.sampleRate*2.6|0,b=ac.createBuffer(2,n,ac.sampleRate);
+  for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+  eco.buffer=b;const w=ac.createGain();w.gain.value=.3;sal.connect(ac.destination);sal.connect(eco);eco.connect(w).connect(ac.destination);
+  prox=ac.currentTime+.15;setInterval(()=>{if(ac.state==='running')while(prox<ac.currentTime+1.5)compas()},300);compas()};
+// la canción: «Mi viejo», de Piero, desde YouTube. Si no carga, suena la cajita musical
+let yt,lista=false,sono=false,falla=false,quiso=false,previa=true,desde0=0;
+const oye=()=>lista&&yt.getPlayerState()===1&&!yt.isMuted();
+const enSilencio=()=>{previa=true;desde0=Date.now();yt.mute();yt.playVideo()};
+const canta=()=>{if(falla){musica();return}if(!lista||sono)return;
+  if(yt.getPlayerState()!==1){if(Date.now()-desde0>2500)enSilencio();return}
+  previa=false;yt.seekTo(0,true);yt.unMute();yt.setVolume(75);yt.playVideo();
+  setTimeout(()=>{if(oye())sono=true;else if(yt.getPlayerState()!==3)enSilencio()},900)};
+const sinYT=()=>{falla=true;$('cual').hidden=true;if(quiso&&!callada)musica()};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:'Mc-oOsyl3n0',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1},events:{
+  onReady:()=>{lista=true;$('cual').hidden=false;enSilencio()},onError:sinYT,
+  onStateChange:e=>{if(e.data===1&&oye()){sono=true;previa=false}if(e.data===0){yt.seekTo(0);yt.playVideo()}}}})};
+{const g=document.createElement('script');g.src='https://www.youtube.com/iframe_api';g.onerror=sinYT;document.head.append(g)}
+setInterval(()=>{if(quiso&&!callada&&!sono&&!falla&&previa)canta()},400);
+$('son').onclick=()=>{callada=!callada;$('son').setAttribute('aria-pressed',callada);$('son').setAttribute('aria-label',callada?'Poner la música':'Silenciar la música');
+  if(falla){if(!ac){if(!callada)musica()}else callada?ac.suspend():ac.resume()}else if(sono)callada?yt.pauseVideo():yt.playVideo();else if(!callada){quiso=true;canta()}};
+const panel=x=>{$('mus').classList.toggle('ve',x);$('mus').inert=!x};
+$('cual').onclick=()=>panel(true);$('cierra').onclick=()=>panel(false);
+document.addEventListener('visibilitychange',()=>{if(ac&&!callada)document.hidden?ac.suspend():ac.resume()});
+addEventListener('click',e=>{if(!callada&&!sono&&!e.target.closest('#son')){quiso=true;canta()}});
+const toca=g=>{const i=+g.dataset.i,n=T.filter(x=>x.classList.contains('si')).length;
+ if(i===4&&n<4){di('El pino se enciende al final.');return}
+ di(FRASES[i]);if(g.classList.contains('si'))return;
+ g.classList.add('si');g.setAttribute('aria-pressed','true');
+ if(n===3){$('guia').textContent='Ahora enciende el pino';$('pino').classList.add('ya');$('pino').tabIndex=0}
+ else if(n<3)$('guia').textContent=n===2?'Te queda una luz':`Te quedan ${3-n} luces`;
+ if(i===4){$('casa').classList.add('fin');$('guia').textContent='';$('resto').hidden=false;setTimeout(()=>$('ver').hidden=false,1600)}};
+T.forEach(g=>{g.onclick=()=>toca(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toca(g)}}});
+$('ver').onclick=()=>$('carta').scrollIntoView();
+$('caja').onclick=()=>{if($('caja').classList.contains('ab'))return;$('caja').classList.add('ab');setTimeout(()=>$('sor').innerHTML=REGALO,quieto?0:500)};
+const cv=$('nieve'),x=cv.getContext('2d');let W,H,k;
+const F=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,f:Math.random()*6}));
+const mide=()=>{k=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*k;cv.height=H*k;x.setTransform(k,0,0,k,0,0)};
+let antes=0;const pinta=t=>{const d=Math.min(t-antes,50)/1000;antes=t;
+ if(scrollY<H){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const f of F){f.y+=d*(.03+f.r*.02);if(f.y>1)f.y=-.02,f.x=Math.random();x.globalAlpha=.25+f.r*.2;x.beginPath();x.arc(f.x*W+Math.sin(t/1400+f.f)*9,f.y*H,f.r,0,7);x.fill()}}
+ if(!quieto)requestAnimationFrame(pinta)};
+mide();const ro=new ResizeObserver(()=>{mide();if(quieto)pinta(0)});ro.observe(cv);requestAnimationFrame(pinta);
+}
+</script></body></html>
